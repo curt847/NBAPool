@@ -724,3 +724,19 @@ function installBackupTrigger() {
   Logger.log(msg);
   return msg;
 }
+
+// ============================================================
+// ARCHIVE — tear down all time-based triggers
+//
+// Run ONCE (editor: select removeAllTriggers > Run, or `clasp run
+// removeAllTriggers`) to stop the nightly autoUpdateWins sync and the
+// daily backupToDrive job now that the 2026 pool is archived. Idempotent.
+// ============================================================
+function removeAllTriggers() {
+  const triggers = ScriptApp.getProjectTriggers();
+  const names = triggers.map(t => t.getHandlerFunction());
+  triggers.forEach(t => ScriptApp.deleteTrigger(t));
+  const msg = 'Removed ' + triggers.length + ' trigger(s): ' + (names.join(', ') || 'none');
+  Logger.log(msg);
+  return msg;
+}
